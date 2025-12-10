@@ -1,0 +1,283 @@
+{
+  "dashboardName": "EC2-Monitoring-Dashboard",
+  "widgets": [
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          [
+            "AWS/EC2",
+            "CPUUtilization",
+            {
+              "stat": "Average",
+              "label": "CPU Promedio"
+            }
+          ],
+          [
+            "...",
+            {
+              "stat": "Maximum",
+              "label": "CPU Máximo"
+            }
+          ]
+        ],
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "us-east-1",
+        "title": "Utilización de CPU",
+        "period": 300,
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "max": 100,
+            "label": "Porcentaje (%)"
+          }
+        },
+        "annotations": {
+          "horizontal": [
+            {
+              "label": "Umbral Alto",
+              "value": 80,
+              "fill": "above",
+              "color": "#d62728"
+            },
+            {
+              "label": "Umbral Medio",
+              "value": 60,
+              "fill": "above",
+              "color": "#ff7f0e"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          [
+            "AWS/EC2",
+            "NetworkIn",
+            {
+              "stat": "Sum",
+              "label": "Tráfico Entrante"
+            }
+          ],
+          [
+            ".",
+            "NetworkOut",
+            {
+              "stat": "Sum",
+              "label": "Tráfico Saliente"
+            }
+          ]
+        ],
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "us-east-1",
+        "title": "Tráfico de Red",
+        "period": 300,
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "label": "Bytes"
+          }
+        }
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 6,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          [
+            "AWS/EC2",
+            "DiskReadBytes",
+            {
+              "stat": "Sum",
+              "label": "Lectura de Disco"
+            }
+          ],
+          [
+            ".",
+            "DiskWriteBytes",
+            {
+              "stat": "Sum",
+              "label": "Escritura de Disco"
+            }
+          ]
+        ],
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "us-east-1",
+        "title": "Operaciones de Disco",
+        "period": 300,
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "label": "Bytes"
+          }
+        }
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 6,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          [
+            "AWS/EC2",
+            "StatusCheckFailed",
+            {
+              "stat": "Sum",
+              "label": "Chequeos Fallidos"
+            }
+          ],
+          [
+            ".",
+            "StatusCheckFailed_Instance",
+            {
+              "stat": "Sum",
+              "label": "Chequeos Instancia Fallidos"
+            }
+          ],
+          [
+            ".",
+            "StatusCheckFailed_System",
+            {
+              "stat": "Sum",
+              "label": "Chequeos Sistema Fallidos"
+            }
+          ]
+        ],
+        "view": "timeSeries",
+        "stacked": true,
+        "region": "us-east-1",
+        "title": "Estado de Health Checks",
+        "period": 300,
+        "yAxis": {
+          "left": {
+            "min": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 12,
+      "width": 6,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          [
+            "AWS/EC2",
+            "CPUUtilization",
+            {
+              "stat": "Average"
+            }
+          ]
+        ],
+        "view": "singleValue",
+        "region": "us-east-1",
+        "title": "CPU Actual",
+        "period": 300
+      }
+    },
+    {
+      "type": "metric",
+      "x": 6,
+      "y": 12,
+      "width": 6,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          [
+            "AWS/EC2",
+            "NetworkIn",
+            {
+              "stat": "Sum"
+            }
+          ]
+        ],
+        "view": "singleValue",
+        "region": "us-east-1",
+        "title": "Network In (Total)",
+        "period": 300
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 12,
+      "width": 6,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          [
+            "AWS/EC2",
+            "NetworkOut",
+            {
+              "stat": "Sum"
+            }
+          ]
+        ],
+        "view": "singleValue",
+        "region": "us-east-1",
+        "title": "Network Out (Total)",
+        "period": 300
+      }
+    },
+    {
+      "type": "metric",
+      "x": 18,
+      "y": 12,
+      "width": 6,
+      "height": 6,
+      "properties": {
+        "metrics": [
+          [
+            "AWS/EC2",
+            "StatusCheckFailed",
+            {
+              "stat": "Sum"
+            }
+          ]
+        ],
+        "view": "singleValue",
+        "region": "us-east-1",
+        "title": "Status Check Failed",
+        "period": 300
+      }
+    },
+    {
+      "type": "log",
+      "x": 0,
+      "y": 18,
+      "width": 24,
+      "height": 6,
+      "properties": {
+        "query": "SOURCE '/aws/ec2/instances' | fields @timestamp, @message | sort @timestamp desc | limit 20",
+        "region": "us-east-1",
+        "stacked": false,
+        "title": "Logs Recientes de EC2",
+        "view": "table"
+      }
+    }
+  ]
+}
+

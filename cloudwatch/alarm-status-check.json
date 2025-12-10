@@ -1,0 +1,26 @@
+{
+  "AlarmName": "EC2-Status-Check-Failed",
+  "AlarmDescription": "Alarma cuando los status checks de EC2 fallan",
+  "ActionsEnabled": true,
+  "OKActions": [],
+  "AlarmActions": [
+    "arn:aws:sns:us-east-1:123456789012:NotifyMe",
+    "arn:aws:automate:us-east-1:ec2:recover"
+  ],
+  "InsufficientDataActions": [],
+  "MetricName": "StatusCheckFailed",
+  "Namespace": "AWS/EC2",
+  "Statistic": "Maximum",
+  "Dimensions": [
+    {
+      "Name": "InstanceId",
+      "Value": "i-1234567890abcdef0"
+    }
+  ],
+  "Period": 60,
+  "EvaluationPeriods": 2,
+  "Threshold": 1.0,
+  "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+  "TreatMissingData": "breaching"
+}
+

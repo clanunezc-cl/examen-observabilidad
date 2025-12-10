@@ -1,0 +1,68 @@
+# Configuración de Prometheus para monitoreo de EC2
+# Este archivo define los targets y configuración de scraping
+
+global:
+  scrape_interval: 15s      # Intervalo de recolección de métricas
+  evaluation_interval: 15s   # Intervalo de evaluación de reglas
+  external_labels:
+    cluster: 'aws-ec2-prod'
+    environment: 'production'
+
+# Configuración de Alertmanager (opcional)
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          # - 'localhost:9093'
+
+# Cargar reglas de alertas
+rule_files:
+  # - "alerts.yml"
+
+# Configuración de scrape para diferentes targets
+scrape_configs:
+  # Monitoreo del propio Prometheus
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+        labels:
+          instance: 'prometheus-server'
+
+  # Node Exporter - Métricas del sistema EC2
+  - job_name: 'node_exporter'
+    static_configs:
+      - targets: ['localhost:9100']
+        labels:
+          instance: 'ec2-prod-server'
+          region: 'us-east-1'
+          environment: 'production'
+    # Scrape más frecuente para métricas del sistema
+    scrape_interval: 10s
+
+  # Aplicación con métricas personalizadas
+  - job_name: 'custom_app'
+    static_configs:
+      - targets: ['localhost:8000']
+        labels:
+          app: 'orders-service'
+          environment: 'production'
+
+  # CloudWatch Exporter (opcional - para integración con CloudWatch)
+  - job_name: 'cloudwatch_exporter'
+    static_configs:
+      - targets: ['localhost:9106']
+        labels:
+          cloud: 'aws'
+
+# Configuración de remote_write para Grafana Cloud
+# NOTA: Reemplazar con tus credenciales de Grafana Cloud
+remote_write:
+  - url: https://prometheus-prod-XX-prod-us-east-0.grafana.net/api/prom/push
+    basic_auth:
+      username: 'YOUR_GRAFANA_INSTANCE_ID'
+      password: 'YOUR_GRAFANA_API_KEY'
+    queue_config:
+      max_samples_per_send: 1000
+      batch_send_deadline: 5s
+      max_shards: 20
+

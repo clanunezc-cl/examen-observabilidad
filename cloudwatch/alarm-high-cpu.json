@@ -1,0 +1,25 @@
+{
+  "AlarmName": "EC2-High-CPU-Utilization",
+  "AlarmDescription": "Alarma cuando el uso de CPU supera el 80% durante 5 minutos",
+  "ActionsEnabled": true,
+  "OKActions": [],
+  "AlarmActions": [
+    "arn:aws:sns:us-east-1:123456789012:NotifyMe"
+  ],
+  "InsufficientDataActions": [],
+  "MetricName": "CPUUtilization",
+  "Namespace": "AWS/EC2",
+  "Statistic": "Average",
+  "Dimensions": [
+    {
+      "Name": "InstanceId",
+      "Value": "i-1234567890abcdef0"
+    }
+  ],
+  "Period": 300,
+  "EvaluationPeriods": 1,
+  "Threshold": 80.0,
+  "ComparisonOperator": "GreaterThanThreshold",
+  "TreatMissingData": "notBreaching"
+}
+

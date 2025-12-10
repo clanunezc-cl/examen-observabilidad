@@ -1,0 +1,25 @@
+{
+  "AlarmName": "EC2-High-Network-Traffic",
+  "AlarmDescription": "Alarma cuando el tráfico de red saliente supera 1GB en 5 minutos",
+  "ActionsEnabled": true,
+  "OKActions": [],
+  "AlarmActions": [
+    "arn:aws:sns:us-east-1:123456789012:NotifyMe"
+  ],
+  "InsufficientDataActions": [],
+  "MetricName": "NetworkOut",
+  "Namespace": "AWS/EC2",
+  "Statistic": "Sum",
+  "Dimensions": [
+    {
+      "Name": "InstanceId",
+      "Value": "i-1234567890abcdef0"
+    }
+  ],
+  "Period": 300,
+  "EvaluationPeriods": 1,
+  "Threshold": 1073741824.0,
+  "ComparisonOperator": "GreaterThanThreshold",
+  "TreatMissingData": "notBreaching"
+}
+
